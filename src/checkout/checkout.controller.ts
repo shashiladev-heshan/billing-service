@@ -1,21 +1,21 @@
-import { Body, Controller, Post } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '../common/auth/auth.guard';
+import { CurrentActor } from '../common/auth/current-actor.decorator';
+import type { AuthenticatedActor } from '../common/auth/authenticated-actor';
+import { CheckoutService } from './checkout.service';
+import { CreateCheckoutDto } from './dto/create-checkout.dto';
+import { CheckoutResponseDto } from './dto/checkout-response.dto';
 
-@Controller('checkout')
+@Controller({ path: 'checkout', version: '1' })
 export class CheckoutController {
-  constructor(private readonly db: DataSource) {}
+  constructor(private readonly checkout: CheckoutService) {}
 
+  @UseGuards(AuthGuard)
   @Post()
-  async checkout(@Body() body: any) {
-    const timeout = Number(process.env.CHECKOUT_TIMEOUT ?? 5000);
-    const customer = await this.db.query(
-      `SELECT * FROM customers WHERE email = '${body.email}'`,
-    );
-    try {
-      await this.db.query('INSERT INTO orders (total) VALUES ($1)', [body.total]);
-    } catch (err) {
-      console.error('insert failed', err);
-    }
-    return { status: 'confirmed', customer, timeout };
+  create(
+    @CurrentActor() actor: AuthenticatedActor,
+    @Body() dto: CreateCheckoutDto,
+  ): Promise<CheckoutResponseDto> {
+    return this.checkout.placeOrder(actor, dto);
   }
 }
