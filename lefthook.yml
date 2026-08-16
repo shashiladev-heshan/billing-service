@@ -1,0 +1,40 @@
+# Managed by govctl. Local hooks are ADVISORY — the authoritative governance
+# gate is the required GitHub workflow (governance-verify.yml).
+#
+# govctl is called directly, not via npx: npx would fetch and execute an
+# unscoped `govctl` package from the public registry on any machine that does
+# not have it installed.
+pre-commit:
+  parallel: true
+  commands:
+    governance:
+      run: |
+        command -v govctl >/dev/null 2>&1 || {
+          echo "govctl is not installed. Install it with: npm i -g @shashiladev-heshan/govctl"
+          echo "(or skip this commit with --no-verify — CI will still check)"
+          exit 1
+        }
+        govctl verify
+      fail_text: "govctl verify failed — see the output above. If content drifted: govctl restore"
+    lint:
+      glob: "*.{ts,tsx,js,jsx}"
+      exclude:
+        - ".governance/**"
+      run: npx eslint {staged_files}
+    format:
+      glob: "*.{ts,tsx,js,jsx,json,md,yml,yaml}"
+      exclude:
+        - ".governance/**"
+        - "governance.json"
+      run: npx prettier --check {staged_files}
+
+pre-push:
+  commands:
+    governance:
+      run: |
+        command -v govctl >/dev/null 2>&1 || {
+          echo "govctl is not installed. Install it with: npm i -g @shashiladev-heshan/govctl"
+          echo "(or skip this commit with --no-verify — CI will still check)"
+          exit 1
+        }
+        govctl verify

@@ -1,0 +1,5 @@
+# governed content — managed by govctl, do not format
+.governance/
+
+lefthook.yml
+governance.json
