@@ -3,10 +3,10 @@
   "keyId": "allion-platform-signer",
   "publicKey": "MCowBQYDK2VwAyEA4sXjjwVFLk7Nm5DS5HdfT0hdToITgn85kqwVcM/EDsQ=",
   "schemaVersion": 1,
-  "signature": "NHycTitDL7DhuVbXt6ctDYf3ON95tUmAjFAbDt7G1Zm5Oj/K/1/FKsOkx2Y+3+65+7dwrcAmhfob1qG7ZPARCg==",
+  "signature": "Jk3cu86W4fxqKD+QF6InxAkcYY3hBtvbEoDylUWQxRWV7SsG1kWTCspjtZfRJIGOPiU1dddH/wVR1ITp5ONqBg==",
   "signer": "dev-ed25519",
   "subject": {
     "algorithm": "sha256",
-    "digest": "d6d6539f26e8707fcb23e192da96a7e97fd27512fcecc5c027a756bc377f4daf"
+    "digest": "6d4de2b9c4b539f7370218ba3188492ca8c5cda24bbd07235d8e1cdaf0218733"
   }
 }

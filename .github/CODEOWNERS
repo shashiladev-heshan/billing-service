@@ -1,0 +1,7 @@
+# Managed by govctl. Combined with a ruleset that requires code-owner review,
+# this is what stops "delete the workflow" from being a valid bypass.
+/.github/workflows/       @shashiladev-heshan
+/.github/CODEOWNERS       @shashiladev-heshan
+/governance.json          @shashiladev-heshan
+/.governance/             @shashiladev-heshan
+/lefthook.yml             @shashiladev-heshan

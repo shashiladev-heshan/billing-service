@@ -1,0 +1,25 @@
+# Managed by govctl — do not edit.
+#
+# The checks themselves live in the governance platform repo, so improving them
+# does not require a pull request against every governed project. To change what
+# runs here, change the reusable workflow, not this file.
+#
+# Required status check names for the branch ruleset are prefixed with this job
+# id, e.g. "governance / governance-integrity".
+name: governance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  governance:
+    uses: shashiladev-heshan/governance-platform/.github/workflows/governance-checks.yml@main
+    secrets: inherit
+    with:
+      run-lint: true
+      run-semantic: false

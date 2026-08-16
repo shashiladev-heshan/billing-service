@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "registry": "https://github.com/shashiladev-heshan/governance.git",
   "tier": "corporate",
-  "version": "v1.0.0",
-  "manifestSha256": "d6d6539f26e8707fcb23e192da96a7e97fd27512fcecc5c027a756bc377f4daf",
+  "version": "v1.1.0",
+  "manifestSha256": "6d4de2b9c4b539f7370218ba3188492ca8c5cda24bbd07235d8e1cdaf0218733",
   "governedDirs": [
     "skills",
     "policies",
